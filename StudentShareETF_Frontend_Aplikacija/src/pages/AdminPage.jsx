@@ -8,7 +8,7 @@ import AdminMaterialsDisplay from "../components/admin/AdminMaterialsDisplay";
 import AdminEventsDisplay from "../components/admin/AdminEventsDisplay";
 import AdminAcademicCalendar from "../components/admin/AdminAcademicCalendar";
 import AdminAuditLog from "../components/admin/AdminAuditLog";
-import AdminUsageStatistics from "../components/admin/AdminUsageStatistics";
+import AdminStatistics from "../components/adminStatistics/AdminStatistics";
 import { logoutApi } from "../services/authService";
 
 function AdminPage() {
@@ -77,7 +77,7 @@ function AdminPage() {
         return <AdminAuditLog />
 
       case "Statistika":
-        return <AdminUsageStatistics />
+        return <AdminStatistics />
 
       default:
         return <h2>Dobrodošli!</h2>;

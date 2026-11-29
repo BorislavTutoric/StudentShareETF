@@ -24,6 +24,8 @@ public class RegistrationService {
 
     public User register(RegistrationRequest req) {
 
+        StudentService.provjeriGodinuStudija(req.getStudyYear());
+
         if (userRepository.findByUsername(req.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
@@ -46,6 +48,7 @@ public class RegistrationService {
                 req.getStudyProgram(),
                 req.getMajor()
         );
+        student.setStudyYear(req.getStudyYear());
         student.setVerificationToken(token);
         student.setVerified(false);
 
@@ -53,7 +56,8 @@ public class RegistrationService {
 
         auditLogService.log(user, TipAkcije.KREIRANJE_NALOGA, Modul.AUTENTIFIKACIJA, "KORISNIK", user.getUserId(),
                 "Student \"" + user.getUsername() + "\" se registrovao (" + req.getStudyProgram() + ", "
-                        + req.getMajor() + ").");
+                        + req.getMajor()
+                        + (req.getStudyYear() != null ? ", godina " + req.getStudyYear() : "") + ").");
 
         emailService.sendVerificationEmail(student.getEmail(), token);
 

@@ -1,0 +1,7 @@
+USE studentshareetf_db;
+
+ALTER TABLE student
+  ADD COLUMN GodinaStudija TINYINT NULL;
+
+ALTER TABLE student
+  ADD CONSTRAINT CK_STUDENT_GODINA_STUDIJA CHECK (GodinaStudija IS NULL OR GodinaStudija BETWEEN 1 AND 5);

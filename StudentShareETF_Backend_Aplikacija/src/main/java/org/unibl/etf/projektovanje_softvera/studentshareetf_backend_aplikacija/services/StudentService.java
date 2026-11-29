@@ -94,9 +94,14 @@ public class StudentService {
             Student student = getStudentByUser(user);
             accounts.add(new StudentResponse(user.getUserId(), user.getName(),
                     user.getSurname(), user.getUsername(), user.getRole(), user.isActive(),
-                    student.getEmail(), student.getStudyProgram(), student.getMajor()));
+                    student.getEmail(), student.getStudyProgram(), student.getMajor(), student.getStudyYear()));
         }
         return accounts;
     }
 
+    public static void provjeriGodinuStudija(Integer studyYear) {
+        if (studyYear != null && (studyYear < 1 || studyYear > 5)) {
+            throw new IllegalArgumentException("Godina studija mora biti između 1 i 5.");
+        }
+    }
 }

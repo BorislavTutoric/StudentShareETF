@@ -39,9 +39,13 @@ public class ProfileController {
     @PostMapping("/student-update")
     public ResponseEntity<?> updateStudentProfileInformation(@RequestBody UpdateStudentProfileInfoRequest request){
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        User user = profileService.updateStudentPersonalInfo(username,request);
-        String token = jwtService.generateToken(user);
-        return ResponseEntity.ok(token);
+        try {
+            User user = profileService.updateStudentPersonalInfo(username,request);
+            String token = jwtService.generateToken(user);
+            return ResponseEntity.ok(token);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
     }
 
     @PutMapping("/email-change")

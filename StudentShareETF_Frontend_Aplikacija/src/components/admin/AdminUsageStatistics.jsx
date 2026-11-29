@@ -26,7 +26,8 @@ const formatVrijeme = (sek) => {
 const isoDatum = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-function AdminUsageStatistics() {
+function AdminUsageStatistics({ od: odOkvir, doDatuma: doOkvir } = {}) {
+  const uOkviru = doOkvir !== undefined;
   const trenutnaGodina = new Date().getFullYear();
   const [period, setPeriod] = useState("all");
   const [godina, setGodina] = useState(trenutnaGodina);
@@ -40,6 +41,10 @@ function AdminUsageStatistics() {
       try {
         setLoading(true);
         setError(null);
+        if (uOkviru) {
+          setModuli(await getTimePerModuleApi(odOkvir, doOkvir));
+          return;
+        }
         let od = null;
         const danas = new Date();
         if (period !== "all") {
@@ -56,7 +61,7 @@ function AdminUsageStatistics() {
       }
     };
     ucitaj();
-  }, [period]);
+  }, [period, uOkviru, odOkvir, doOkvir]);
 
   useEffect(() => {
     getUsageApi(godina)
@@ -80,15 +85,17 @@ function AdminUsageStatistics() {
   const godine = [trenutnaGodina, trenutnaGodina - 1, trenutnaGodina - 2];
 
   return (
-    <div style={styles.container}>
-      <div style={styles.headerRow}>
-        <h2 style={styles.title}>Korištenje aplikacije</h2>
-        <select style={styles.select} value={period} onChange={(e) => setPeriod(e.target.value)}>
-          <option value="all">Cijelo vrijeme</option>
-          <option value="30">Zadnjih 30 dana</option>
-          <option value="7">Zadnjih 7 dana</option>
-        </select>
-      </div>
+    <div style={uOkviru ? styles.containerUOkviru : styles.container}>
+      {!uOkviru && (
+        <div style={styles.headerRow}>
+          <h2 style={styles.title}>Korištenje aplikacije</h2>
+          <select style={styles.select} value={period} onChange={(e) => setPeriod(e.target.value)}>
+            <option value="all">Cijelo vrijeme</option>
+            <option value="30">Zadnjih 30 dana</option>
+            <option value="7">Zadnjih 7 dana</option>
+          </select>
+        </div>
+      )}
 
       <div style={styles.cards}>
         <div style={styles.card}>
@@ -193,6 +200,7 @@ function AdminUsageStatistics() {
 
 const styles = {
   container: { padding: "24px", color: "#fff" },
+  containerUOkviru: { color: "#fff" },
   message: { padding: "40px", color: "#fff", textAlign: "center" },
   headerRow: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" },
   title: { margin: 0, fontSize: 26, fontWeight: 700 },
