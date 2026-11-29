@@ -42,7 +42,8 @@ public class ProfileService {
             if(s.isPresent()){
                 Student student = s.get();
                 StudentResponse studentResponse = new StudentResponse(user.getUserId(), user.getName(), user.getSurname(), user.getUsername(),
-                        user.getRole(), user.isActive(), student.getEmail(), student.getStudyProgram(), student.getMajor());
+                        user.getRole(), user.isActive(), student.getEmail(), student.getStudyProgram(), student.getMajor(),
+                        student.getStudyYear());
                 UserHolder<StudentResponse> userHolder = new UserHolder<>(studentResponse);
                 return userHolder;
             }
@@ -61,6 +62,8 @@ public class ProfileService {
     @Transactional
     public User updateStudentPersonalInfo(String username, UpdateStudentProfileInfoRequest request) {
 
+        StudentService.provjeriGodinuStudija(request.getStudyYear());
+
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UserNotFoundException(username));
 
@@ -72,6 +75,7 @@ public class ProfileService {
 
         student.setStudyProgram(request.getStudyProgram());
         student.setMajor(request.getMajor());
+        student.setStudyYear(request.getStudyYear());
 
         userRepository.save(user);
         studentRepository.save(student);
@@ -79,7 +83,8 @@ public class ProfileService {
         auditLogService.log(user, TipAkcije.IZMJENA_PROFILA, Modul.PROFIL, "KORISNIK", user.getUserId(),
                 "Korisnik \"" + staroIme + "\" je izmijenio profil"
                         + (staroIme.equals(user.getUsername()) ? "" : " (novo korisničko ime: \"" + user.getUsername() + "\")")
-                        + "; studijski program: " + request.getStudyProgram() + ", smjer: " + request.getMajor() + ".");
+                        + "; studijski program: " + request.getStudyProgram() + ", smjer: " + request.getMajor()
+                        + ", godina studija: " + (request.getStudyYear() != null ? request.getStudyYear() : "nije uneseno") + ".");
 
         return user;
     }

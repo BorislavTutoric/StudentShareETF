@@ -28,7 +28,7 @@ export const checkEmail = async (email) => {
   }
 };
 
-export const registration = async (name, surname, email, studyProgram, major, username, password) => {
+export const registration = async (name, surname, email, studyProgram, major, username, password, studyYear = null) => {
   try {
     const res = await api.post("all/auth/registration", {
       name,
@@ -36,6 +36,7 @@ export const registration = async (name, surname, email, studyProgram, major, us
       email,
       studyProgram,
       major,
+      studyYear,
       username,
       password
     });

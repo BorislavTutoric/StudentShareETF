@@ -175,10 +175,19 @@ public class MaterialService {
         if (material.isApproved() && approved) {
             throw new RuntimeException("Materijal je već odobren");
         }
+        if (material.isApproved()) {
+            throw new IllegalStateException("Odobreni materijal se ne može odbiti (koristite brisanje).");
+        }
+        if (material.isRejected()) {
+            throw new IllegalStateException("Materijal je već odbijen");
+        }
+
+        LocalDateTime sada = LocalDateTime.now();
 
         if(approved) {
             material.setApproved(true);
             material.setModerator(moderator);
+            material.setProcessedDate(sada);
             materialRepository.save(material);
 
             String description = "Moderator: " + moderator.getName() + " je odobrio materijal \"" + material.getName() + "\".";
@@ -190,7 +199,10 @@ public class MaterialService {
         }
         else
         {
-            materialRepository.delete(material);
+            material.setRejected(true);
+            material.setModerator(moderator);
+            material.setProcessedDate(sada);
+            materialRepository.save(material);
 
             String description = "Moderator: " + moderator.getName() + " je odbio materijal \"" + material.getName() + "\".";
             auditLogService.log(moderator, TipAkcije.ODBIJANJE, Modul.MODERACIJA, "MATERIJAL", material.getMaterialId(), description);

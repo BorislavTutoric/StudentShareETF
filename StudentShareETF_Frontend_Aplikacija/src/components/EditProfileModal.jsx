@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { updateStudentPersonalInfo, emailChange, passwordChange } from "../services/profileService";
 import { checkEmail } from "../services/authService";
+import { GODINE_STUDIJA } from "../constants/godineStudija";
 
 function EditProfileModal({ profile, onClose, onUpdated, showToast }) {
   const [activeSection, setActiveSection] = useState(null);
@@ -10,6 +11,7 @@ function EditProfileModal({ profile, onClose, onUpdated, showToast }) {
   const [username, setUsername] = useState(profile.username);
   const [studyProgram, setStudyProgram] = useState(profile.studyProgram);
   const [major, setMajor] = useState(profile.major);
+  const [studyYear, setStudyYear] = useState(profile.studyYear ?? "");
   const [currentEmail] = useState(profile.email);
   const [pendingEmail, setPendingEmail] = useState(profile.pendingEmail || "");
   const [newEmail, setNewEmail] = useState("");
@@ -24,7 +26,7 @@ function EditProfileModal({ profile, onClose, onUpdated, showToast }) {
     }
 
     try {
-      const res = await updateStudentPersonalInfo(username, studyProgram, major);
+      const res = await updateStudentPersonalInfo(username, studyProgram, major, studyYear === "" ? null : Number(studyYear));
       onUpdated();
       showToast("Lični podaci su uspješno ažurirani!", "success");
     } catch (err) {
@@ -133,6 +135,19 @@ function EditProfileModal({ profile, onClose, onUpdated, showToast }) {
                   <option style={styles.option} value="Telekomunikacije">Telekomunikacije</option>
                   <option style={styles.option} value="Elektroenergetika">Elektroenergetika</option>
                   <option style={styles.option} value="Automatika">Automatika</option>
+                </select>
+              </div>
+              <div style={styles.inputGroup}>
+                <label style={styles.label}>Godina studija</label>
+                <select
+                  style={styles.select}
+                  value={studyYear}
+                  onChange={(e) => setStudyYear(e.target.value)}
+                >
+                  <option style={styles.option} value="">Nije uneseno</option>
+                  {GODINE_STUDIJA.map((g) => (
+                    <option style={styles.option} key={g.value} value={g.value}>{g.label}</option>
+                  ))}
                 </select>
               </div>
               <button style={styles.saveButton} onClick={handleSavePersonal}>

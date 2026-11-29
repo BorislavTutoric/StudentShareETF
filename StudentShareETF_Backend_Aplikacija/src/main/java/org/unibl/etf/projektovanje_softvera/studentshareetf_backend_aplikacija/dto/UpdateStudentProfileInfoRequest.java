@@ -11,4 +11,5 @@ public class UpdateStudentProfileInfoRequest {
     private String username;
     private String studyProgram;
     private String major;
+    private Integer studyYear;
 }

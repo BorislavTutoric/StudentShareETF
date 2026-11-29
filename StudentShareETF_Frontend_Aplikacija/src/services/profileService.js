@@ -6,9 +6,9 @@ export const getProfileDetails = async () => {
     return res.data;
 };
 
-export const updateStudentPersonalInfo = async (username, studyProgram, major) => {
+export const updateStudentPersonalInfo = async (username, studyProgram, major, studyYear = null) => {
   try {
-    const response = await api.post("api/student-update", { username, studyProgram, major });
+    const response = await api.post("api/student-update", { username, studyProgram, major, studyYear });
     localStorage.setItem("jwtToken", response.data);
   } catch (err) {
     throw err;

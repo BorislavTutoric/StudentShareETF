@@ -45,6 +45,12 @@ public class Material {
     @Column(name = "Odobren", nullable = false)
     private boolean approved;
 
+    @Column(name = "Odbijen", nullable = false)
+    private boolean rejected;
+
+    @Column(name = "DatumObrade")
+    private LocalDateTime processedDate;
+
     @Version
     @Column(name = "Version")
     private Long version = 0L;
@@ -140,6 +146,20 @@ public class Material {
     }
     public void setApproved(boolean approved) {
         this.approved = approved;
+    }
+
+    public boolean isRejected() {
+        return rejected;
+    }
+    public void setRejected(boolean rejected) {
+        this.rejected = rejected;
+    }
+
+    public LocalDateTime getProcessedDate() {
+        return processedDate;
+    }
+    public void setProcessedDate(LocalDateTime processedDate) {
+        this.processedDate = processedDate;
     }
 
     public Long getVersion() {

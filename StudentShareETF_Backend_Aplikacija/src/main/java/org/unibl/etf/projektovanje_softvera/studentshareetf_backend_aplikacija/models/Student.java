@@ -1,6 +1,8 @@
 package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.models;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "STUDENT")
@@ -32,6 +34,10 @@ public class Student {
 
     @Column(name = "PendingEmail")
     private String pendingEmail;
+
+    @JdbcTypeCode(SqlTypes.TINYINT)
+    @Column(name = "GodinaStudija")
+    private Integer studyYear;
 
     public Student() {}
 
@@ -105,5 +111,11 @@ public class Student {
     }
     public String getPendingEmail() {
         return pendingEmail;
+    }
+    public Integer getStudyYear() {
+        return studyYear;
+    }
+    public void setStudyYear(Integer studyYear) {
+        this.studyYear = studyYear;
     }
 }
