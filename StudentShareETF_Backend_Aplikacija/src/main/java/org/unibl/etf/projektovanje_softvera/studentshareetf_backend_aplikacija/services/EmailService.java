@@ -1,6 +1,8 @@
 package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.services;
 
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -15,6 +17,8 @@ import java.util.Map;
 @Service
 @RequiredArgsConstructor
 public class EmailService {
+
+    private static final Logger log = LoggerFactory.getLogger(EmailService.class);
 
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
     private final RestClient restClient = RestClient.create();
@@ -61,9 +65,14 @@ public class EmailService {
     private void send(String toEmail, String subject, String text) {
         if (brevoApiKey != null && !brevoApiKey.isBlank()) {
             sendViaBrevo(toEmail, subject, text);
-        } else {
-            sendViaSmtp(toEmail, subject, text);
+            return;
         }
+        JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
+        if (mailSender != null) {
+            sendViaSmtp(mailSender, toEmail, subject, text);
+            return;
+        }
+        log.warn("Slanje emaila nije podešeno, email nije poslan. Primalac: {}, naslov: {}\n{}", toEmail, subject, text);
     }
 
     private void sendViaBrevo(String toEmail, String subject, String text) {
@@ -84,12 +93,12 @@ public class EmailService {
                 .toBodilessEntity();
     }
 
-    private void sendViaSmtp(String toEmail, String subject, String text) {
+    private void sendViaSmtp(JavaMailSender mailSender, String toEmail, String subject, String text) {
         SimpleMailMessage mailMessage = new SimpleMailMessage();
         mailMessage.setTo(toEmail);
         mailMessage.setSubject(subject);
         mailMessage.setText(text);
 
-        mailSenderProvider.getObject().send(mailMessage);
+        mailSender.send(mailMessage);
     }
 }
