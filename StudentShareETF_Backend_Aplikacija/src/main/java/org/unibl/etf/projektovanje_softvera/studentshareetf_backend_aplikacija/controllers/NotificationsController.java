@@ -45,8 +45,9 @@ public class NotificationsController {
 
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteNotification(@PathVariable Integer id) {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
         try{
-            notificationsService.notificationDelete(id);
+            notificationsService.notificationDelete(id, username);
             return ResponseEntity.ok("Obavještenje uspješno obrisano!");
         } catch (EntityNotFoundException ex){
             return ResponseEntity.badRequest().body("Greška pri učitavanju obavještenja!");
@@ -55,8 +56,9 @@ public class NotificationsController {
 
     @PostMapping("/read/{id}")
     public ResponseEntity<?> setNotificationRead(@PathVariable Integer id){
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
         try{
-            notificationsService.setReadNotification(id);
+            notificationsService.setReadNotification(id, username);
             return ResponseEntity.ok().build();
         } catch (EntityNotFoundException e) {
             return ResponseEntity.badRequest().body(e.getMessage());

@@ -3,6 +3,7 @@ package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.
 import org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.models.enums.Modul;
 import org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.models.enums.TipAkcije;
 
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -81,9 +82,16 @@ public class MaterialCommentService {
     public void commentDelete(Integer commentId) throws EntityNotFoundException {
         MaterialComments komentar = materialCommentRepository.findById(commentId)
                 .orElseThrow(() -> new EntityNotFoundException("Komentar nije pronađen!"));
-        materialCommentRepository.deleteById(commentId);
 
         User izvrsilac = auditLogService.trenutniKorisnik();
+        boolean autor = izvrsilac != null && komentar.getKorisnik().getUserId().equals(izvrsilac.getUserId());
+        boolean moderator = izvrsilac != null && "MODERATOR_ZA_MATERIJALE".equals(izvrsilac.getRole());
+        if (!autor && !moderator) {
+            throw new AccessDeniedException("Nemate pravo obrisati ovaj komentar!");
+        }
+
+        materialCommentRepository.deleteById(commentId);
+
         auditLogService.log(izvrsilac, TipAkcije.BRISANJE_KOMENTARA, Modul.MATERIJALI, "KOMENTAR_MATERIJALA", commentId,
                 "Korisnik \"" + (izvrsilac != null ? izvrsilac.getUsername() : "nepoznat") + "\" je obrisao komentar na materijal \""
                         + komentar.getMaterijal().getName() + "\": " + AuditLogService.isjecak(komentar.getSadrzaj()));
