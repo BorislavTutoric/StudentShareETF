@@ -55,8 +55,6 @@ export const mailVerification = async (token) => {
   }
 };
 
-// Upisuje ODJAVA u audit log. Nikad ne baca grešku: odjava na frontendu
-// (brisanje tokena) mora se desiti i ako server ne odgovori ili je token istekao.
 export const logoutApi = async () => {
   try {
     await api.post("api/auth/logout");

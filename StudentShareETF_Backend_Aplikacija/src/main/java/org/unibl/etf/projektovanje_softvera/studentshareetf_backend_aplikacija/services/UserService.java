@@ -34,7 +34,6 @@ public class UserService implements UserDetailsService {
                 .collect(Collectors.toList());
     }
 
-    /** Moderator suspenduje / vraća studenta (PUT /api/moderator/materials/students/{id}/status). */
     public void updateUserStatus(Integer userId, Boolean aktivan) throws UserNotFoundException {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new UserNotFoundException());

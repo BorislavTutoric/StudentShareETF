@@ -19,8 +19,6 @@ api.interceptors.response.use(
         if (error.response?.status === 401) {
             const requestUrl = error.config.url;
 
-            // login: greška se prikazuje u formi; logout: istekao token ne smije
-            // otvoriti login modal usred odjave (stranica sama briše token i ide na "/")
             if(requestUrl.endsWith("/login") || requestUrl.endsWith("/logout")){
                 return Promise.reject(error);
             }

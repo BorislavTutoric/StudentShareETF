@@ -3,7 +3,6 @@ package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.
 import java.time.LocalDate;
 import java.util.List;
 
-/** GET /api/activity/me — ugovor iz plana (0.2). */
 public record MyActivityResponse(
         long ukupnoSekundi,
         List<PoModulu> poModulu,

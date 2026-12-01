@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 public class UpdateTaskRequest {
     private String naslov;
     private String opis;
-    private String datum;   // YYYY-MM-DD
-    private String vrijeme; // HH:mm, prazno = bez vremena
+    private String datum;
+    private String vrijeme;
 }

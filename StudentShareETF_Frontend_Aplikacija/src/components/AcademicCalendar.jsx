@@ -227,7 +227,6 @@ function AcademicCalendar({ calendarFile, facultyTasks = [], myTasks = [], handl
     }
   };
 
-  // Zamjenjuje obavezu u listi za mjesec i za izabrani dan (i u otvorenom detalju).
   const zamijeniObavezu = (taskId, izmjena) => {
     const primijeni = (t) => (t.id === taskId ? { ...t, ...izmjena } : t);
     setMyMonthTasks(prev => prev.map(primijeni));
@@ -249,7 +248,6 @@ function AcademicCalendar({ calendarFile, facultyTasks = [], myTasks = [], handl
     }
   };
 
-  // Poslije izmjene obaveza može preći na drugi dan ili mjesec.
   const handleTaskSaved = (izmijenjena, prije) => {
     const [g, m, d] = izmijenjena.date.split("-").map(Number);
     const uPrikazanomMjesecu = g === months[currentMonth].year && m === currentMonth + 1;
@@ -265,7 +263,6 @@ function AcademicCalendar({ calendarFile, facultyTasks = [], myTasks = [], handl
       return naIzabranomDanu ? [...bez, nova] : bez;
     });
     if (prije.date !== izmijenjena.date) {
-      // ručno dodat indikator za stari dan više ne važi; preostale obaveze ga i dalje prikazuju
       setIsTaskAdded(prev => prev.filter(el =>
         !(el.day === Number(prije.date.split("-")[2]) && el.month === currentMonth && el.yearr === months[currentMonth].year)
       ));

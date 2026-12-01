@@ -3,8 +3,6 @@ import { Save, X } from "lucide-react";
 import FlipPicker from "./FlipPicker";
 import { updateTaskApi } from "../services/taskService";
 
-// Modal za izmjenu lične obaveze (PUT /api/tasks/{id}).
-// Poslije snimanja server briše stare podsjetnike i pravi nove prema novom roku.
 function EditTaskModal({ isOpen, task, onClose, onSaved }) {
   const [naslov, setNaslov] = useState("");
   const [opis, setOpis] = useState("");

@@ -13,7 +13,6 @@ const PERIODI = [
   { dana: 90, naziv: "Zadnjih 90 dana" },
 ];
 
-// Server vraća samo dane u kojima je bilo aktivnosti; dani bez aktivnosti se dopunjuju nulom.
 const popuniDane = (poDanu, od, doDatuma) => {
   const mapa = new Map(poDanu.map((d) => [d.datum, d.sekundi]));
   const rezultat = [];
@@ -38,7 +37,6 @@ function MyTimeTab() {
   const podaci = rezultat.data;
   const loading = kljuc != null && rezultat.kljuc !== kljuc;
   const error = rezultat.kljuc === kljuc ? rezultat.error : null;
-  // dani se popunjavaju za period za koji su podaci stigli, ne za period koji se tek učitava
   const [podaciOd, podaciDo] = (rezultat.kljuc ?? `${od}|${doDatuma}`).split("|");
 
   const danasIso = isoDatum(new Date());

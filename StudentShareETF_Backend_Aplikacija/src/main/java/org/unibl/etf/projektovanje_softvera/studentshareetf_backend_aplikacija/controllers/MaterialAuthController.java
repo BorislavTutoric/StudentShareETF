@@ -127,12 +127,6 @@ public class MaterialAuthController {
         }
     }
 
-    /**
-     * Link za materijal za prijavljenog korisnika, uz upis u audit log.
-     * GET /api/materials/{id}/url?akcija=PREGLED|PREUZIMANJE  (podrazumijevano PREGLED)
-     *
-     * Gosti (bez tokena) i dalje koriste javnu rutu /all/subject/{id}/url, koja se ne loguje.
-     */
     @GetMapping("/{materialId}/url")
     public ResponseEntity<?> getMaterialUrl(@PathVariable Integer materialId,
                                             @RequestParam(defaultValue = "PREGLED") String akcija) {

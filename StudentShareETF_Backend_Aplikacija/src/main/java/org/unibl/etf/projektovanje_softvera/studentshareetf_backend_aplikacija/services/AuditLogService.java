@@ -125,7 +125,7 @@ public class AuditLogService {
         Page<AuditLog> rezultat = auditLogRepository.pretraga(
                 korisnikId, korisnik, uloga, tip, modul,
                 od != null ? od.atStartOfDay() : null,
-                datumDo != null ? datumDo.plusDays(1).atStartOfDay() : null,   // "do" je uključivo
+                datumDo != null ? datumDo.plusDays(1).atStartOfDay() : null,
                 pageRequest);
 
         List<AuditLogResponse> content = rezultat.getContent().stream().map(this::uOdgovor).toList();

@@ -159,7 +159,7 @@ const styles = {
     flexDirection: 'column',
     gap: '12px',
     minHeight: 0,
-    overflowY: 'auto', // 8 stavki: na nižim ekranima meni se skroluje umjesto da sakrije "Odjava"
+    overflowY: 'auto',
   },
 
   menuButton: {
@@ -216,8 +216,9 @@ const styles = {
     color: 'white',
     fontWeight: '600',
     transition: 'all 0.3s ease',
-    fontSize: '15px',
-    letterSpacing: '0.3px',
+    fontSize: '14px',
+    letterSpacing: '0px',
+    whiteSpace: 'nowrap',
   },
 
   menuItemActive: {

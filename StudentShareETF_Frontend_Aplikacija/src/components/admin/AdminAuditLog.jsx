@@ -6,7 +6,6 @@ import { MODULI, nazivModula } from "../../constants/moduli";
 
 const PRAZNI_FILTERI = { korisnik: "", uloga: "", tip: "", modul: "", od: "", do: "" };
 
-// Brzi izbori iznad filtera. "Akcije moderatora" zamjenjuje staru admin sekciju.
 const PRESETI = [
   { naziv: "Sve akcije", filteri: {} },
   { naziv: "Akcije moderatora", filteri: { uloga: "MODERATOR", modul: "MODERACIJA" } },
@@ -30,7 +29,6 @@ function AdminAuditLog({ pocetniFilteri = {} }) {
   const [error, setError] = useState(null);
   const zahtjevRef = useRef(0);
 
-  // Pretraga po korisniku kreće 400 ms nakon zadnjeg kucanja.
   useEffect(() => {
     const t = setTimeout(() => {
       setFilteri((f) => (f.korisnik === korisnikUnos ? f : { ...f, korisnik: korisnikUnos }));
@@ -40,7 +38,7 @@ function AdminAuditLog({ pocetniFilteri = {} }) {
   }, [korisnikUnos]);
 
   useEffect(() => {
-    const id = ++zahtjevRef.current;           // ignoriše odgovore starijih zahtjeva
+    const id = ++zahtjevRef.current;
     setLoading(true);
     setError(null);
     getAuditLogApi(filteri, page, size)

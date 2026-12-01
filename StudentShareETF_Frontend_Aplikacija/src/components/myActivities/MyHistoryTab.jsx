@@ -6,7 +6,6 @@ import { bojaAkcije, nazivAkcije } from "../../constants/audit";
 import { MODULI, nazivModula } from "../../constants/moduli";
 import { formatDatumVrijeme, ui } from "./shared";
 
-// Moduli u kojima se bilježe studentove akcije (za ove ispod se studentu nikad ne upisuje zapis).
 const BEZ_ZAPISA = new Set(["ADMINISTRACIJA", "MODERACIJA", "MOJE_AKTIVNOSTI", "OBAVJESTENJA"]);
 const STUDENTSKI_MODULI = Object.entries(MODULI).filter(([m]) => !BEZ_ZAPISA.has(m));
 const VELICINA_STRANICE = 15;

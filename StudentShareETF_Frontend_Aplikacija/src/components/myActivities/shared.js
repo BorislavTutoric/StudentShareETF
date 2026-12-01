@@ -1,5 +1,3 @@
-// Zajedničke pomoćne funkcije i stilovi za sekciju "Moje aktivnosti".
-
 export const MJESECI_KRATKO = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Avg", "Sep", "Okt", "Nov", "Dec"];
 
 export const isoDatum = (d) =>
@@ -19,13 +17,11 @@ export const formatTrajanje = (sek) => {
   return `${sek} s`;
 };
 
-// "2026-03" -> "Mar 2026"
 export const nazivMjeseca = (ym) => {
   const [g, m] = ym.split("-").map(Number);
   return `${MJESECI_KRATKO[m - 1]} ${g}`;
 };
 
-// "2026-03-05" -> "05.03."
 export const kratkiDatum = (iso) => {
   const [, m, d] = iso.split("-");
   return `${d}.${m}.`;
@@ -56,7 +52,6 @@ export const ui = {
     padding: "8px 10px", fontSize: 14, outline: "none", width: "100%", boxSizing: "border-box", colorScheme: "dark",
     fontFamily: "inherit",
   },
-  // <option> ne nasljeđuje tamnu pozadinu selecta, pa bi bijeli tekst bio nevidljiv na bijeloj listi
   option: { background: "#0a1457", color: "#fff" },
   chips: { display: "flex", gap: 8, flexWrap: "wrap" },
   chip: {

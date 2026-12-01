@@ -31,7 +31,6 @@ public class ActivityController {
         return ResponseEntity.ok(Map.of("prihvaceno", ok));
     }
 
-    /** Lično vrijeme u aplikaciji (Dio 3). Bez perioda: zadnjih 30 dana. */
     @GetMapping("/me")
     public ResponseEntity<?> moje(
             @RequestParam(name = "od", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate od,

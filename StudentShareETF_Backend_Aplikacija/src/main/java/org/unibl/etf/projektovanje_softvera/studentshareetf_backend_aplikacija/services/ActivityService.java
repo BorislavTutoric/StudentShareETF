@@ -43,7 +43,6 @@ public class ActivityService {
         return true;
     }
 
-    /** GET /api/activity/me: vrijeme prijavljenog korisnika u periodu [od, do] (oba uključivo). */
     @Transactional(readOnly = true)
     public MyActivityResponse moje(String username, LocalDate od, LocalDate datumDo) {
         User u = userService.getUserByUsername(username);

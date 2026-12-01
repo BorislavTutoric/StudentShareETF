@@ -108,7 +108,6 @@ public class ProfileService {
         studentRepository.save(student);
         emailService.sendChangeEmail(newEmail, token);
 
-        // Adresa se namjerno ne upisuje u log; promjena važi tek nakon potvrde (VERIFIKACIJA_EMAILA).
         auditLogService.log(user, TipAkcije.IZMJENA_PROFILA, Modul.PROFIL, "KORISNIK", user.getUserId(),
                 "Korisnik \"" + user.getUsername() + "\" je zatražio promjenu email adrese (čeka potvrdu na novoj adresi).");
 

@@ -10,7 +10,6 @@ const TABOVI = [
   { kljuc: "vrijeme", naziv: "Vrijeme u aplikaciji", ikona: Clock, Komponenta: MyTimeTab },
 ];
 
-// Sekcija "Moje aktivnosti" za studenta: statistika obaveza, lična istorija akcija i vrijeme u aplikaciji.
 function MyActivities() {
   const [aktivni, setAktivni] = useState(TABOVI[0].kljuc);
   const { Komponenta } = TABOVI.find((t) => t.kljuc === aktivni);

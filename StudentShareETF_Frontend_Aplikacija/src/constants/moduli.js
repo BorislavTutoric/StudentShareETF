@@ -1,5 +1,3 @@
-// Moduli aplikacije — ista lista kao enum Modul na backendu ("Dan 0" iz plana).
-// Ključ je vrijednost koju šalje/vraća server, a vrijednost je naziv za prikaz.
 export const MODULI = {
   AUTENTIFIKACIJA: "Autentifikacija",
   PROFIL: "Profil",

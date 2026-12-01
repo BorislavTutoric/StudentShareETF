@@ -223,8 +223,9 @@ const styles = {
     color: 'white',
     fontWeight: '600',
     transition: 'all 0.3s ease',
-    fontSize: '15px',
-    letterSpacing: '0.3px',
+    fontSize: '14px',
+    letterSpacing: '0px',
+    whiteSpace: 'nowrap',
   },
 
   menuItemActive: {

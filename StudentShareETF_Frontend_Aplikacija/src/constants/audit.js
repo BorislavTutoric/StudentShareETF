@@ -1,5 +1,3 @@
-// Tipovi akcija iz audit loga — ista lista kao enum TipAkcije na backendu.
-// Grupisano kao u planu, da se u filteru prikazuju po grupama.
 export const GRUPE_AKCIJA = [
   {
     naziv: "Autentifikacija",
@@ -78,11 +76,9 @@ const PO_TIPU = Object.fromEntries(
 );
 
 export const nazivAkcije = (tip) => PO_TIPU[tip]?.naziv ?? tip;
-// Crveno: akcije koje admin treba lako uočiti.
 const ISTAKNUTE = new Set(["NEUSPJESNA_PRIJAVA", "PRIJAVA_SADRZAJA"]);
 export const bojaAkcije = (tip) => (ISTAKNUTE.has(tip) ? "#f87171" : PO_TIPU[tip]?.boja ?? "#94a3b8");
 
-// Uloge: vrijednost filtera -> naziv. "MODERATOR" na serveru hvata oba moderatora.
 export const ULOGE_FILTER = [
   { vrijednost: "", naziv: "Sve uloge" },
   { vrijednost: "ADMIN", naziv: "Admin" },

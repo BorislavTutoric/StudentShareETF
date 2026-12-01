@@ -16,7 +16,6 @@ const PERIODI = [
   { kljuc: "godina", naziv: "Ova godina", od: () => `${danas().getFullYear()}-01-01`, do: () => `${danas().getFullYear()}-12-31` },
 ];
 
-// Krug sa procentom uspješnosti: obavljene / (obavljene + propuštene).
 function ProcenatKrug({ procenat }) {
   const r = 52;
   const obim = 2 * Math.PI * r;

@@ -88,11 +88,6 @@ public class TaskService {
         return task.getId();
     }
 
-    /**
-     * PUT /api/tasks/{id}: mijenja naslov, opis, datum i vrijeme.
-     * Stari podsjetnici se brišu i prave se novi (7, 3 i 1 dan prije novog roka),
-     * osim ako je obaveza već obavljena.
-     */
     @Transactional
     public TaskResponse updateTask(Integer taskId, UpdateTaskRequest request, String username) {
         User user = userService.getUserByUsername(username);
@@ -139,11 +134,6 @@ public class TaskService {
         return uOdgovor(task);
     }
 
-    /**
-     * PATCH /api/tasks/{id}/done: označava obavezu kao (ne)obavljenu.
-     * Kad je obavljena, brišu se podsjetnici koji još nisu stigli.
-     * Kad se oznaka skine, ponovo se prave podsjetnici koji su još u budućnosti.
-     */
     @Transactional
     public TaskResponse setDone(Integer taskId, boolean obavljena, String username) {
         User user = userService.getUserByUsername(username);
@@ -171,11 +161,6 @@ public class TaskService {
         return uOdgovor(task);
     }
 
-    /**
-     * GET /api/tasks/stats: obavljene, propuštene (rok prošao, nije označena), na čekanju,
-     * procenat uspješnosti i raspodjela po mjesecima. Period (od/do, oba uključivo) se
-     * odnosi na rok obaveze; bez perioda se gledaju sve obaveze.
-     */
     public TaskStatsResponse getStats(String username, LocalDate od, LocalDate datumDo) {
         User user = userService.getUserByUsername(username);
         Student student = studentService.getStudentByUser(user);
@@ -231,8 +216,6 @@ public class TaskService {
                 "Korisnik \"" + user.getUsername() + "\" je obrisao obavezu \"" + task.getNaslov() + "\".");
     }
 
-    // ---------------------------------------------------------------------
-
     private Task obavezaStudenta(Integer taskId, Student student) {
         Task task = taskRepository.findById(taskId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Obaveza ne postoji!"));
@@ -242,7 +225,6 @@ public class TaskService {
         return task;
     }
 
-    /** Pravi podsjetnike 7, 3 i 1 dan prije roka, samo one koji su još u budućnosti. */
     private void kreirajPodsjetnike(Task task, Student student) {
         LocalDateTime now = LocalDateTime.now();
         LocalDateTime dateTime = task.getDatumVrijeme();
@@ -271,7 +253,6 @@ public class TaskService {
         }
     }
 
-    /** Obaveza bez vremena (00:00) traje do kraja dana, pa nije propuštena dok dan ne prođe. */
     private static LocalDateTime rok(Task t) {
         LocalDateTime dt = t.getDatumVrijeme();
         return dt.toLocalTime().equals(LocalTime.MIDNIGHT) ? dt.toLocalDate().atTime(LocalTime.MAX) : dt;
