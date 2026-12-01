@@ -89,6 +89,8 @@ public class Materials {
                     .body(Map.of("error", "Materijal je već obrađen od strane drugog moderatora"));
         } catch (EntityNotFoundException ex) {
             return ResponseEntity.badRequest().body(Map.of("error", ex.getMessage()));
+        } catch (IllegalStateException ex) {
+            return ResponseEntity.status(409).body(Map.of("error", ex.getMessage()));
         }
     }
 

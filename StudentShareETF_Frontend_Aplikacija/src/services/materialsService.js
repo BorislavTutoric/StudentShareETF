@@ -37,6 +37,15 @@ export const getMaterialCategoryCountsApi = async (subjectName) => {
   return response.data;
 };
 
+export const getMaterialUrlApi = async (id, akcija = "PREGLED") => {
+  try {
+    const response = await api.get(`api/materials/${id}/url`, { params: { akcija } });
+    return response.data;
+  } catch (err) {
+    throw err.response?.data?.error || "Greška pri učitavanju";
+  }
+};
+
 export const getMaterial = async (id) => {
   try {
     const response = await api.get(`all/subject/${id}/url`);

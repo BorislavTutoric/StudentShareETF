@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import CreateAccountModal from './CreateAccountModal';
 import Toast from '../Toast';
 import { Plus, Search } from 'lucide-react';
+import { nazivGodineStudija } from '../../constants/godineStudija';
 import { activateUserAccountApi, changeModeratorPasswordApi, deactivateUserAccountApi, getModeratorAccounts, getStudentAccounts } from '../../services/accountsService';
 
 function AccountsManagement() {
@@ -463,6 +464,10 @@ function AccountsManagement() {
                               <div style={styles.detail}>
                                 <span style={styles.label}>Smjer:</span>
                                 <span style={styles.value}>{item.major}</span>
+                              </div>
+                              <div style={styles.detail}>
+                                <span style={styles.label}>Godina studija:</span>
+                                <span style={styles.value}>{nazivGodineStudija(item.studyYear)}</span>
                               </div>
                             </>
                           )}

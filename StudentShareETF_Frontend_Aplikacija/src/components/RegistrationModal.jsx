@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { checkUsername, checkEmail, registration } from "../services/authService";
+import { GODINE_STUDIJA } from "../constants/godineStudija";
 
 function RegistrationModal({ isOpen, onClose}) {
   const [usernameError, setUsernameError] = useState("");
@@ -13,6 +14,7 @@ function RegistrationModal({ isOpen, onClose}) {
     surname: '',
     studyProgram: '',
     major: '',
+    studyYear: '',
     email: '',
     username: '',
     password: '',
@@ -71,6 +73,7 @@ function RegistrationModal({ isOpen, onClose}) {
     if (!formData.surname) missingFields.push("prezime");
     if (!formData.studyProgram) missingFields.push("studijski program");
     if (!formData.major) missingFields.push("smjer");
+    if (!formData.studyYear) missingFields.push("godina studija");
     if (!formData.email) missingFields.push("email");
     if (!formData.username) missingFields.push("korisničko ime");
     if (!formData.password) missingFields.push("lozinka");
@@ -91,7 +94,8 @@ function RegistrationModal({ isOpen, onClose}) {
           formData.studyProgram,
           formData.major,
           formData.username,
-          formData.password
+          formData.password,
+          Number(formData.studyYear)
       );
       setSuccessMessage("Uspješno ste se registrovali! Verifikujte vaš email.");
       setTimeout(() => {
@@ -177,12 +181,27 @@ function RegistrationModal({ isOpen, onClose}) {
                       onChange={handleChange}
                   >
                       <option value="">Odaberite smjer</option>
-                      <option value="Softversko inzenjerstvo">Softversko inženjerstvo</option>
-                      <option value="Računarsko inzenjerstvo">Računarsko inženjerstvo</option>
+                      <option value="Softversko inženjerstvo">Softversko inženjerstvo</option>
+                      <option value="Računarsko inženjerstvo">Računarsko inženjerstvo</option>
                       <option value="Elektronika">Elektronika</option>
-                      <option value="Telekomunikacije">Telekomunijacije</option>
+                      <option value="Telekomunikacije">Telekomunikacije</option>
                       <option value="Elektroenergetika">Elektroenergetika</option>
                       <option value="Automatika">Automatika</option>
+                  </select>
+                </div>
+
+                <div style={styles.formGroup}>
+                  <label style={styles.label}>Godina studija: {!formData.studyYear && <span style={{color: '#e53935'}}>!</span>}</label>
+                  <select
+                      style={styles.select}
+                      name="studyYear"
+                      value={formData.studyYear}
+                      onChange={handleChange}
+                  >
+                      <option value="">Odaberite godinu studija</option>
+                      {GODINE_STUDIJA.map((g) => (
+                        <option key={g.value} value={g.value}>{g.label}</option>
+                      ))}
                   </select>
                 </div>
               </div>
@@ -475,7 +494,6 @@ const styles = {
     cursor: "not-allowed",
     opacity: "0.6",
   },
-  // Popup styles
   popupOverlay: {
     position: "fixed",
     top: 0,

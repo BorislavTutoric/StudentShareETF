@@ -13,6 +13,7 @@ public class RegistrationRequest {
     private String email;
     private String studyProgram;
     private String major;
+    private Integer studyYear;
     private String username;
     private String password;
 }

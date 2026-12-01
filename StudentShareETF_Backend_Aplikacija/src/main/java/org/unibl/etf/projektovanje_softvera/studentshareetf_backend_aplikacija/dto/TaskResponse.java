@@ -14,4 +14,6 @@ public class TaskResponse {
     private String date;
     private String time;
     private boolean isFaculcy;
+    private boolean obavljena;
+    private String datumObavljanja;
 }

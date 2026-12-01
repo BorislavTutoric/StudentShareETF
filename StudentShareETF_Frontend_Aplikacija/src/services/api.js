@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:8080";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
 
 const api = axios.create({ baseURL: API_URL });
 
@@ -19,7 +19,7 @@ api.interceptors.response.use(
         if (error.response?.status === 401) {
             const requestUrl = error.config.url;
 
-            if(requestUrl.endsWith("/login")){
+            if(requestUrl.endsWith("/login") || requestUrl.endsWith("/logout")){
                 return Promise.reject(error);
             }
             localStorage.removeItem("jwtToken");

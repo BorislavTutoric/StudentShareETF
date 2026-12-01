@@ -11,12 +11,14 @@ public class StudentResponse extends UserResponse{
     private String email;
     private String studyProgram;
     private String major;
+    private Integer studyYear;
 
     public StudentResponse(Integer id, String name, String surname, String username, String role, boolean active,
-                           String email, String studyProgram, String major) {
+                           String email, String studyProgram, String major, Integer studyYear) {
         super(id, name, surname, username, role, active);
         this.email = email;
         this.studyProgram = studyProgram;
         this.major = major;
+        this.studyYear = studyYear;
     }
 }

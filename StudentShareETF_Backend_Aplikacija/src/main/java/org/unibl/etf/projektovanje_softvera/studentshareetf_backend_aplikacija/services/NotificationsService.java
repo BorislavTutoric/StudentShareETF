@@ -1,6 +1,7 @@
 package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.services;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Slice;
@@ -16,7 +17,6 @@ import org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.r
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -58,24 +58,25 @@ public class NotificationsService {
                 notificationsRepository.countActiveUnreadNotifications(student, now));
     }
 
-    public void notificationDelete(Integer id) throws EntityNotFoundException {
-        Optional<Notification> notification = notificationsRepository.findById(id);
-        if (notification.isPresent()) {
-            notificationsRepository.delete(notification.get());
-        }else{
-            throw new EntityNotFoundException("Nepostojeće obavještenje!");
-        }
+    public void notificationDelete(Integer id, String username) throws EntityNotFoundException {
+        Notification notification = obavjestenjeKorisnika(id, username, "Nepostojeće obavještenje!");
+        notificationsRepository.delete(notification);
     }
 
-    public void setReadNotification(Integer id) throws EntityNotFoundException {
-        Optional<Notification> notification = notificationsRepository.findById(id);
-        if (notification.isPresent()) {
-            Notification notification1 = notification.get();
-            notification1.setRead(true);
-            notificationsRepository.save(notification1);
-        } else{
-            throw new EntityNotFoundException("Obavještenje nije pronadjeno!");
+    public void setReadNotification(Integer id, String username) throws EntityNotFoundException {
+        Notification notification = obavjestenjeKorisnika(id, username, "Obavještenje nije pronadjeno!");
+        notification.setRead(true);
+        notificationsRepository.save(notification);
+    }
+
+    private Notification obavjestenjeKorisnika(Integer id, String username, String porukaAkoNePostoji)
+            throws EntityNotFoundException {
+        Notification notification = notificationsRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(porukaAkoNePostoji));
+        if (!notification.getStudent().getUser().getUsername().equals(username)) {
+            throw new AccessDeniedException("Nemate pravo pristupa ovom obavještenju!");
         }
+        return notification;
     }
 
     public Integer checkUnreadNotifications(String username) throws UserNotFoundException{
@@ -101,6 +102,16 @@ public class NotificationsService {
         List<Notification> taskNotifications = notificationsRepository.findTaskNotifications("Podsjetnik za obavezu!", student);
         for (Notification notification : taskNotifications) {
             if(notification.getTitle().contains("(id: " + taskId + ")")){
+                notificationsRepository.delete(notification);
+            }
+        }
+    }
+
+    public void deleteUpcomingTaskNotifications(Integer taskId, Student student){
+        LocalDateTime now = LocalDateTime.now();
+        List<Notification> taskNotifications = notificationsRepository.findTaskNotifications("Podsjetnik za obavezu!", student);
+        for (Notification notification : taskNotifications) {
+            if(notification.getTitle().contains("(id: " + taskId + ")") && notification.getActiveFrom().isAfter(now)){
                 notificationsRepository.delete(notification);
             }
         }

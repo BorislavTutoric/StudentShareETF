@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import EditProfileModal from "../components/EditProfileModal";
 import Toast from "../components/Toast";
 import { getProfileDetails } from "../services/profileService";
+import { nazivGodineStudija } from "../constants/godineStudija";
 
 function ProfileDisplay() {
   const [profile, setProfile] = useState(null);
@@ -80,6 +81,10 @@ function ProfileDisplay() {
                 <div style={styles.infoCard}>
                   <div style={styles.infoLabel}>Smjer</div>
                   <div style={styles.infoValue}>{profile.major}</div>
+                </div>
+                <div style={styles.infoCard}>
+                  <div style={styles.infoLabel}>Godina studija</div>
+                  <div style={styles.infoValue}>{nazivGodineStudija(profile.studyYear)}</div>
                 </div>
               </div>
 
@@ -204,7 +209,7 @@ const styles = {
   },
   infoGrid: { 
     display: "grid", 
-    gridTemplateColumns: "repeat(3, 1fr)", 
+    gridTemplateColumns: "repeat(2, 1fr)", 
     gap: "15px" 
   },
   infoCard: {

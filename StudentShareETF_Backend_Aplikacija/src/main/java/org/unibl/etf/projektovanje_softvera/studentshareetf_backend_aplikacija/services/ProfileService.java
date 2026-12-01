@@ -1,5 +1,8 @@
 package org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.services;
 
+import org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.models.enums.Modul;
+import org.unibl.etf.projektovanje_softvera.studentshareetf_backend_aplikacija.models.enums.TipAkcije;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +31,7 @@ public class ProfileService {
     private final EmailService emailService;
     private final PasswordEncoder passwordEncoder;
     private final UserService userService;
+    private final AuditLogService auditLogService;
 
     public UserHolder<?> getProfile(String username) throws UserNotFoundException{
         Optional<User> u = userRepository.findByUsername(username);
@@ -38,7 +42,8 @@ public class ProfileService {
             if(s.isPresent()){
                 Student student = s.get();
                 StudentResponse studentResponse = new StudentResponse(user.getUserId(), user.getName(), user.getSurname(), user.getUsername(),
-                        user.getRole(), user.isActive(), student.getEmail(), student.getStudyProgram(), student.getMajor());
+                        user.getRole(), user.isActive(), student.getEmail(), student.getStudyProgram(), student.getMajor(),
+                        student.getStudyYear());
                 UserHolder<StudentResponse> userHolder = new UserHolder<>(studentResponse);
                 return userHolder;
             }
@@ -57,19 +62,29 @@ public class ProfileService {
     @Transactional
     public User updateStudentPersonalInfo(String username, UpdateStudentProfileInfoRequest request) {
 
+        StudentService.provjeriGodinuStudija(request.getStudyYear());
+
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UserNotFoundException(username));
 
         Student student = studentRepository.findById(user.getUserId())
                 .orElseThrow(() -> new RuntimeException("Student not found"));
 
+        String staroIme = user.getUsername();
         user.setUsername(request.getUsername());
 
         student.setStudyProgram(request.getStudyProgram());
         student.setMajor(request.getMajor());
+        student.setStudyYear(request.getStudyYear());
 
         userRepository.save(user);
         studentRepository.save(student);
+
+        auditLogService.log(user, TipAkcije.IZMJENA_PROFILA, Modul.PROFIL, "KORISNIK", user.getUserId(),
+                "Korisnik \"" + staroIme + "\" je izmijenio profil"
+                        + (staroIme.equals(user.getUsername()) ? "" : " (novo korisničko ime: \"" + user.getUsername() + "\")")
+                        + "; studijski program: " + request.getStudyProgram() + ", smjer: " + request.getMajor()
+                        + ", godina studija: " + (request.getStudyYear() != null ? request.getStudyYear() : "nije uneseno") + ".");
 
         return user;
     }
@@ -93,6 +108,9 @@ public class ProfileService {
         studentRepository.save(student);
         emailService.sendChangeEmail(newEmail, token);
 
+        auditLogService.log(user, TipAkcije.IZMJENA_PROFILA, Modul.PROFIL, "KORISNIK", user.getUserId(),
+                "Korisnik \"" + user.getUsername() + "\" je zatražio promjenu email adrese (čeka potvrdu na novoj adresi).");
+
         return token;
     }
 
@@ -104,6 +122,8 @@ public class ProfileService {
         if(passwordEncoder.matches(oldPassword, user.getPassword())){
             user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
+            auditLogService.log(user, TipAkcije.PROMJENA_LOZINKE, Modul.PROFIL, "KORISNIK", user.getUserId(),
+                    "Korisnik \"" + user.getUsername() + "\" je promijenio lozinku na profilu.");
         }else{
             throw new PasswordNotFoundException();
         }
@@ -112,6 +132,7 @@ public class ProfileService {
     @Transactional
     public User updatePersonalInfo(String username, UpdateProfileInfoRequest request) throws UserNotFoundException {
         User user = userService.getUserByUsername(username);
+        String staroIme = user.getUsername();
         if(!(user.getUsername().equals(request.getUsername()))){
             user.setUsername(request.getUsername());
         }
@@ -122,6 +143,9 @@ public class ProfileService {
             user.setSurname(request.getLastName());
         }
         userRepository.save(user);
+        auditLogService.log(user, TipAkcije.IZMJENA_PROFILA, Modul.PROFIL, "KORISNIK", user.getUserId(),
+                "Korisnik \"" + staroIme + "\" je izmijenio lične podatke"
+                        + (staroIme.equals(user.getUsername()) ? "" : " (novo korisničko ime: \"" + user.getUsername() + "\")") + ".");
         return user;
     }
 }
